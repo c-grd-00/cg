@@ -14,13 +14,13 @@
 window.SCAM_ARTICLES = [
   {
     slug: "phishing-captcha",
-    title: "Phishing CAPTCHA Scam: The “Verify You’re Human” Trap",
+    title: "Mirrox.com Exposed: A Dangerous Broker Putting Investors at Risk",
     date: "Oct 5, 2026",
     dateISO: "2026-10-05",
     risk: 84,
     href: "blog/phishing-captcha.html",
-    image: "assets/phishing-captcha-demo.png",
-    description: "How a familiar CAPTCHA flow can be used to push visitors toward credential or payment theft."
+    image: "assets/mirrox.png",
+    description: "How Mirrox.com stealings customers money."
   },
   {
     slug: "business-impersonator",
