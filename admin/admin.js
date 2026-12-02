@@ -54,9 +54,10 @@
     $("article-keywords").value = Array.isArray(article.keywords) ? article.keywords.join(", ") : (article.keywords || "");
     $("article-description").value = article.description || "";
     const story = article.story || {};
-    ["background","events","mechanism","warnings","evidence","sources","conclusion"].forEach(key => { $("story-" + key).value = story[key] || ""; });
-    $("story-strength").value = story.strength || "Unassessed";
-    $("story-risk-label").value = story.riskLabel || "";
+    const legacyKeys = ["background","events","mechanism","warnings","evidence","sources","conclusion"];
+    const legacyTitles = ["Case background","What happened","How the suspected scam works","Warning signs","Evidence reviewed","Sources and references","Conclusion"];
+    const legacyText = legacyKeys.map((key, index) => story[key] ? "## " + legacyTitles[index] + "\n\n" + story[key] : "").filter(Boolean).join("\n\n");
+    $("story-content").value = story.content || legacyText;
     author.value = "";
     comment.value = "";
     renderComments();
@@ -153,17 +154,13 @@
     localStorage.removeItem(storageKey); articles = clone(base); refreshSelect(0); load();
     setStatus("Local drafts discarded. The committed article data has been reloaded.");
   });
-  const storyKeys = ["background","events","mechanism","warnings","evidence","sources","conclusion"];
   function readStory() {
-    const story = {};
-    storyKeys.forEach(key => { story[key] = $("story-" + key).value.trim(); });
-    story.strength = $("story-strength").value;
-    story.riskLabel = $("story-risk-label").value.trim();
-    return story;
+    const previous = current().story || {};
+    return {content: $("story-content").value.trim(), strength: previous.strength || "Unassessed", riskLabel: previous.riskLabel || ""};
   }
   function storyText(value) {
     return String(value || "").split(/\n\s*\n/).map(part => part.trim()).filter(Boolean)
-      .map(part => "<p>" + esc(part).replace(/\n/g, "<br>") + "</p>").join("");
+      .map(part => /^##\s+/.test(part) ? "<h2>" + esc(part.replace(/^##\s+/, "")) + "</h2>" : "<p>" + esc(part).replace(/\n/g, "<br>") + "</p>").join("");
   }
   function buildStoryPage(article) {
     const story = article.story || {};
@@ -201,8 +198,8 @@
   $("preview-story").addEventListener("click", () => {
     current().story = readStory();
     const story = current().story;
-    const populated = storyKeys.filter(key => story[key]).length;
-    $("story-preview").textContent = "Preview opened in a new tab. " + populated + " of 7 story sections are filled.";
+    const hasText = Boolean(story.content);
+    $("story-preview").textContent = "Preview opened in a new tab. " + (hasText ? story.content.trim().split(/\s+/).length + " words in your story." : "The story box is empty.");
     const previewBlob = new Blob([buildStoryPage(current())], {type:"text/html;charset=utf-8"});
     const previewUrl = URL.createObjectURL(previewBlob);
     const previewWindow = window.open(previewUrl, "_blank");
@@ -215,7 +212,7 @@
     const slug = String(article.slug || "").trim().toLowerCase();
     if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) { setStatus("Save a valid URL slug in Investigation details before exporting the story page."); return; }
     if (!article.title || !article.description) { setStatus("Add a headline and short summary before exporting the story page."); return; }
-    if (!storyKeys.some(key => article.story[key])) { setStatus("Add at least one story section before exporting the page."); return; }
+    if (!article.story.content) { setStatus("Add your investigation text before exporting the page."); return; }
     const html = buildStoryPage(article);
     const blob = new Blob([html], {type:"text/html;charset=utf-8"});
     const url = URL.createObjectURL(blob);
