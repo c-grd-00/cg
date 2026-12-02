@@ -111,14 +111,5 @@ window.SCAM_ARTICLES = [
     href: "blog/documenting-process.html",
     image: "assets/ai-deepfake-ceo-demo.png",
     description: "A fictional executive impersonation case shows how synthetic video can add false authority to a payment request."
-  },
-  {
-    slug: "corpaag",
-    title: "Corpa AG Warning: Why Investors Should Be Extremely Careful With corpa-ag.com",
-    date: "Oct 10, 2026",
-    dateISO: "2026-10-10",
-    risk: 88,
-    href: "blog/corpaag.html",
-    image: "assets/corpaag.png",
-    description: "A polished support message creates urgency around a fictional account problem and asks for sensitive action."
+  }
 ];
