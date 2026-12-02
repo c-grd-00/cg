@@ -97,7 +97,51 @@
         <div class="hero-redesign-art" role="img" aria-label="Stylised digital globe surrounded by investigation evidence panels">
           <div class="hero-art-orbit orbit-one"></div><div class="hero-art-orbit orbit-two"></div>
           <div class="hero-art-cross cross-a"></div><div class="hero-art-cross cross-b"></div>
-          <div class="hero-art-globe"><div class="globe-latitudes"></div><div class="globe-longitudes"></div><div class="globe-continent"></div><div class="globe-pin">!</div></div>
+          <div class="hero-art-globe" aria-hidden="true">
+            <div class="globe-atmosphere"></div>
+            <svg class="globe-detail" viewBox="0 0 400 400" focusable="false" aria-hidden="true">
+              <defs>
+                <clipPath id="globeClip"><circle cx="200" cy="200" r="194"/></clipPath>
+                <radialGradient id="globeFill" cx="34%" cy="27%" r="78%"><stop offset="0" stop-color="#ff9a65" stop-opacity=".28"/><stop offset=".48" stop-color="#8e2b12" stop-opacity=".12"/><stop offset="1" stop-color="#090302" stop-opacity=".94"/></radialGradient>
+                <linearGradient id="globeSweep" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb18a" stop-opacity="0"/><stop offset=".5" stop-color="#ff6b32" stop-opacity=".7"/><stop offset="1" stop-color="#ffb18a" stop-opacity="0"/></linearGradient>
+              </defs>
+              <g clip-path="url(#globeClip)">
+                <circle cx="200" cy="200" r="194" fill="url(#globeFill)"/>
+                <g class="globe-grid-lines" fill="none">
+                  <ellipse cx="200" cy="200" rx="190" ry="48"/><ellipse cx="200" cy="200" rx="190" ry="96"/>
+                  <ellipse cx="200" cy="200" rx="190" ry="145"/><ellipse cx="200" cy="200" rx="190" ry="180"/>
+                  <ellipse cx="200" cy="200" rx="70" ry="190"/><ellipse cx="200" cy="200" rx="132" ry="190"/>
+                  <ellipse cx="200" cy="200" rx="190" ry="190" transform="rotate(35 200 200)"/>
+                  <ellipse cx="200" cy="200" rx="190" ry="190" transform="rotate(-35 200 200)"/>
+                  <path d="M8 200H392M200 8V392"/>
+                </g>
+                <g class="globe-land" fill="#ff7440" fill-opacity=".23" stroke="#ff9a6a" stroke-opacity=".42" stroke-width="1.2">
+                  <path d="m63 119 20-20 26-7 16-18 27 5 14 18-10 16 18 9 3 20-18 14-5 24-22 13-8 28-19 9-13-17-18-8-4-24-19-15 6-24-14-13z"/>
+                  <path d="m132 221 22-10 19 11 9 27-12 22-6 35-17 37-15-15-2-32-15-25 4-27z"/>
+                  <path d="m215 92 22-18 38 2 21 14 29-2 22 19-10 19-25 8-9 21-25 2-12 22-25-7-8-25-22-11-7-25z"/>
+                  <path d="m246 205 24-13 26 9 16 23-10 24-24 8-16 24-19-9-12-27z"/>
+                  <path d="m331 284 18-8 18 12-5 20-20 8-14-12z"/>
+                </g>
+                <g class="globe-routes" fill="none" stroke-linecap="round">
+                  <path d="M55 238 Q145 54 328 146"/>
+                  <path d="M72 116 Q190 300 347 220"/>
+                  <path d="M105 315 Q208 160 352 92"/>
+                  <path d="M48 185 Q210 110 350 300"/>
+                </g>
+                <g class="globe-nodes">
+                  <circle cx="55" cy="238" r="4"/><circle cx="328" cy="146" r="4"/>
+                  <circle cx="72" cy="116" r="3.5"/><circle cx="347" cy="220" r="4"/>
+                  <circle cx="105" cy="315" r="3.5"/><circle cx="352" cy="92" r="4"/>
+                  <circle cx="48" cy="185" r="3"/><circle cx="350" cy="300" r="3.5"/>
+                  <circle cx="190" cy="153" r="3"/><circle cx="254" cy="266" r="3"/>
+                </g>
+                <path class="globe-scan-band" d="M0 155 Q200 120 400 155 L400 174 Q200 139 0 174Z" fill="url(#globeSweep)"/>
+              </g>
+              <circle class="globe-edge" cx="200" cy="200" r="194"/>
+            </svg>
+            <div class="globe-signal signal-one"></div><div class="globe-signal signal-two"></div>
+            <div class="globe-pin">!</div>
+          </div>
           <div class="hero-art-label label-top"><span class="label-dot"></span> INVESTIGATION / 001 <b>OPEN</b></div>
           <div class="hero-art-card art-card-left"><small>THE QUESTION</small><strong>Can this site<br>be trusted?</strong><span>Start with the evidence.</span></div>
           <div class="hero-art-card art-card-right"><small>OUR APPROACH</small><div class="art-check"><i>✓</i> Verify the claims</div><div class="art-check"><i>✓</i> Review the evidence</div><div class="art-check"><i>✓</i> Explain the risks</div></div>
