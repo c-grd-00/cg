@@ -247,3 +247,23 @@ a{color:inherit;text-decoration:none}.container{width:min(calc(100% - 48px),var(
 @keyframes orbitDrift{to{rotate:360deg}}
 @keyframes signalBlink{0%,100%{opacity:.25;scale:.7}50%{opacity:1;scale:1.3}}
 @media(prefers-reduced-motion:reduce){.globe-atmosphere,.globe-routes,.globe-nodes circle,.globe-scan-band,.globe-pin,.hero-art-orbit,.globe-signal{animation:none!important}}
+
+
+/* Hover interaction: gently zoom the globe for closer inspection */
+.hero-art-globe{
+  z-index:4;
+  transform:scale(1);
+  transform-origin:center;
+  transition:transform .5s cubic-bezier(.2,.75,.25,1),filter .5s ease;
+  will-change:transform;
+}
+.hero-art-globe:hover{
+  transform:scale(1.13);
+  filter:drop-shadow(0 0 22px rgba(255,91,26,.24));
+}
+@media(hover:none){
+  .hero-art-globe:hover{transform:scale(1);filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-art-globe{transition:none;will-change:auto}
+}
