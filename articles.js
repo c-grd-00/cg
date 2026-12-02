@@ -20,7 +20,9 @@ window.SCAM_ARTICLES = [
     risk: 97,
     href: "blog/phishing-captcha.html",
     image: "assets/mirrox.png",
-    description: "How Mirrox.com stealings customers money."
+    description: "How Mirrox.com stealings customers money.",
+    likes: 0,
+    comments: []
   },
   {
     slug: "business-impersonator",
@@ -30,7 +32,9 @@ window.SCAM_ARTICLES = [
     risk: 88,
     href: "blog/business-impersonator.html",
     image: "assets/impersonator-demo.png",
-    description: "A polished support message creates urgency around a fictional account problem and asks for sensitive action."
+    description: "A polished support message creates urgency around a fictional account problem and asks for sensitive action.",
+    likes: 0,
+    comments: []
   },
   {
     slug: "fake-bank-security-alert",
@@ -40,7 +44,9 @@ window.SCAM_ARTICLES = [
     risk: 94,
     href: "blog/fake-bank-security-alert.html",
     image: "assets/fake-bank-security-alert-demo.png",
-    description: "A fictional banking alert uses fear, countdown language and a fake verification page to pressure the visitor."
+    description: "A fictional banking alert uses fear, countdown language and a fake verification page to pressure the visitor.",
+    likes: 0,
+    comments: []
   },
   {
     slug: "tech-support-popup",
@@ -50,7 +56,9 @@ window.SCAM_ARTICLES = [
     risk: 90,
     href: "blog/tech-support-popup.html",
     image: "assets/tech-support-popup-demo.png",
-    description: "A fictional browser warning imitates a security notification and pushes the visitor toward fake support."
+    description: "A fictional browser warning imitates a security notification and pushes the visitor toward fake support.",
+    likes: 0,
+    comments: []
   },
   {
     slug: "social-media-verification",
@@ -60,7 +68,9 @@ window.SCAM_ARTICLES = [
     risk: 82,
     href: "blog/social-media-verification.html",
     image: "assets/social-media-verification-demo.png",
-    description: "A fictional verification offer promises a trusted badge, then asks for login and payment details."
+    description: "A fictional verification offer promises a trusted badge, then asks for login and payment details.",
+    likes: 0,
+    comments: []
   },
   {
     slug: "fake-charity-donation",
@@ -70,7 +80,9 @@ window.SCAM_ARTICLES = [
     risk: 79,
     href: "blog/fake-charity-donation.html",
     image: "assets/fake-charity-donation-demo.png",
-    description: "A fictional donation campaign borrows the look of a legitimate appeal while hiding weak verification signals."
+    description: "A fictional donation campaign borrows the look of a legitimate appeal while hiding weak verification signals.",
+    likes: 0,
+    comments: []
   },
   {
     slug: "simple-ideas",
@@ -80,7 +92,9 @@ window.SCAM_ARTICLES = [
     risk: 92,
     href: "blog/simple-ideas.html",
     image: "assets/tradenova-demo.png",
-    description: "A fictional investment dashboard uses aggressive returns and urgency to create false confidence."
+    description: "A fictional investment dashboard uses aggressive returns and urgency to create false confidence.",
+    likes: 0,
+    comments: []
   },
   {
     slug: "constraints",
@@ -90,7 +104,9 @@ window.SCAM_ARTICLES = [
     risk: 87,
     href: "blog/constraints.html",
     image: "assets/prize-scam-demo.png",
-    description: "A fictional prize message hides fees and information requests behind a promise of an unexpected reward."
+    description: "A fictional prize message hides fees and information requests behind a promise of an unexpected reward.",
+    likes: 0,
+    comments: []
   },
   {
     slug: "building-in-public",
@@ -100,7 +116,9 @@ window.SCAM_ARTICLES = [
     risk: 76,
     href: "blog/building-in-public.html",
     image: "assets/bestearbuds-demo.png",
-    description: "A fictional storefront combines unusually low prices, urgency and weak seller information."
+    description: "A fictional storefront combines unusually low prices, urgency and weak seller information.",
+    likes: 0,
+    comments: []
   },
   {
     slug: "documenting-process",
@@ -110,6 +128,8 @@ window.SCAM_ARTICLES = [
     risk: 89,
     href: "blog/documenting-process.html",
     image: "assets/ai-deepfake-ceo-demo.png",
-    description: "A fictional executive impersonation case shows how synthetic video can add false authority to a payment request."
+    description: "A fictional executive impersonation case shows how synthetic video can add false authority to a payment request.",
+    likes: 0,
+    comments: []
   }
 ];
