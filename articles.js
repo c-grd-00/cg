@@ -113,7 +113,7 @@ window.SCAM_ARTICLES = [
     description: "A fictional executive impersonation case shows how synthetic video can add false authority to a payment request."
   },
   {
-    slug: "CorpaAG",
+    slug: "corpaag",
     title: "Corpa AG Warning: Why Investors Should Be Extremely Careful With corpa-ag.com",
     date: "Oct 10, 2026",
     dateISO: "2026-10-10",
