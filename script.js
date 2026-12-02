@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".reveal").forEach((el, index) => window.setTimeout(() => el.classList.add("is-visible"), 90 + index * 55));
   }, 450);
 
-  const articles = Array.isArray(window.SCAM_ARTICLES) ? window.SCAM_ARTICLES : [];
+  const articles = (Array.isArray(window.SCAM_ARTICLES) ? window.SCAM_ARTICLES : []).filter(article => article.status !== "draft");
   const homeGrid = document.querySelector("#home-report-grid");
   const blogGrid = document.querySelector("#blog-report-grid");
   const search = document.querySelector("#article-search");
