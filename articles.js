@@ -17,7 +17,7 @@ window.SCAM_ARTICLES = [
     title: "Mirrox.com Exposed: A Dangerous Broker Putting Investors at Risk",
     date: "Oct 5, 2026",
     dateISO: "2026-10-05",
-    risk: 84,
+    risk: 97,
     href: "blog/phishing-captcha.html",
     image: "assets/mirrox.png",
     description: "How Mirrox.com stealings customers money."
