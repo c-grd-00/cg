@@ -162,8 +162,8 @@
     return story;
   }
   function storyText(value) {
-    return String(value || "").split(/\\n\\s*\\n/).map(part => part.trim()).filter(Boolean)
-      .map(part => "<p>" + esc(part).replace(/\\n/g, "<br>") + "</p>").join("");
+    return String(value || "").split(/\n\s*\n/).map(part => part.trim()).filter(Boolean)
+      .map(part => "<p>" + esc(part).replace(/\n/g, "<br>") + "</p>").join("");
   }
   function buildStoryPage(article) {
     const story = article.story || {};
@@ -172,14 +172,14 @@
     const date = esc(article.date || article.dateISO || "");
     const slug = esc(article.slug || "investigation");
     const image = String(article.image || "").trim();
-    const imageHtml = image ? '<figure class="article-image"><img src="../' + esc(image.replace(/^\\/+/, "")) + '" alt="Investigation image"><figcaption class="caption">Image supplied for this investigation.</figcaption></figure>' : "";
+    const imageHtml = image ? '<figure class="article-image"><img src="../' + esc(image.replace(/^\/+/, "")) + '" alt="Investigation image"><figcaption class="caption">Image supplied for this investigation.</figcaption></figure>' : "";
     const sections = [
       ["Background", story.background], ["What happened", story.events],
       ["How the suspected scam works", story.mechanism], ["Warning signs", story.warnings],
       ["Evidence reviewed", story.evidence], ["Sources and references", story.sources],
       ["Conclusion", story.conclusion]
     ].filter(item => item[1]);
-    const body = sections.map(item => "<h2>" + item[0] + "</h2>" + storyText(item[1])).join("\\n");
+    const body = sections.map(item => "<h2>" + item[0] + "</h2>" + storyText(item[1])).join("\n");
     const score = Math.max(0, Math.min(100, Number(article.risk) || 0));
     const label = esc(story.riskLabel || "Manual editorial risk assessment");
     const strength = esc(story.strength || "Unassessed");
