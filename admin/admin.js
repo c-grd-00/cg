@@ -202,8 +202,12 @@
     current().story = readStory();
     const story = current().story;
     const populated = storyKeys.filter(key => story[key]).length;
-    $("story-preview").textContent = "Preview check: " + populated + " of 7 story sections filled. Headline: " + (current().title || "Untitled investigation") + ". Evidence strength: " + story.strength + ". Use Export article page HTML to create the complete page file.";
-    persist("Story preview details saved locally.");
+    $("story-preview").textContent = "Preview opened in a new tab. " + populated + " of 7 story sections are filled.";
+    const previewBlob = new Blob([buildStoryPage(current())], {type:"text/html;charset=utf-8"});
+    const previewUrl = URL.createObjectURL(previewBlob);
+    const previewWindow = window.open(previewUrl, "_blank");
+    if (!previewWindow) $("story-preview").textContent = "Your browser blocked the preview tab. Allow pop-ups for this page and try again.";
+    persist("Story content saved locally.");
   });
   $("export-story").addEventListener("click", () => {
     const article = current();
