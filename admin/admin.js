@@ -46,6 +46,7 @@
     $("article-date").value = article.date || "";
     $("article-date-iso").value = article.dateISO || "";
     $("article-risk").value = Number(article.risk) || 0;
+    $("article-status").value = article.status === "draft" ? "draft" : "published";
     $("article-company").value = article.company || "";
     $("article-domain").value = article.domain || "";
     $("article-image").value = article.image || "";
@@ -90,6 +91,7 @@
     article.date = $("article-date").value.trim();
     article.dateISO = $("article-date-iso").value;
     article.risk = Math.max(0, Math.min(100, Number($("article-risk").value) || 0));
+    article.status = $("article-status").value;
     article.company = $("article-company").value.trim();
     article.domain = $("article-domain").value.trim();
     article.image = $("article-image").value.trim();
