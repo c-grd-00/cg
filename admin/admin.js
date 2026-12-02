@@ -53,6 +53,10 @@
     $("article-href").value = article.href || "";
     $("article-keywords").value = Array.isArray(article.keywords) ? article.keywords.join(", ") : (article.keywords || "");
     $("article-description").value = article.description || "";
+    const story = article.story || {};
+    ["background","events","mechanism","warnings","evidence","sources","conclusion"].forEach(key => { $("story-" + key).value = story[key] || ""; });
+    $("story-strength").value = story.strength || "Unassessed";
+    $("story-risk-label").value = story.riskLabel || "";
     author.value = "";
     comment.value = "";
     renderComments();
@@ -148,6 +152,73 @@
     if (!confirm("Discard all local edits and reload the committed article data?")) return;
     localStorage.removeItem(storageKey); articles = clone(base); refreshSelect(0); load();
     setStatus("Local drafts discarded. The committed article data has been reloaded.");
+  });
+  const storyKeys = ["background","events","mechanism","warnings","evidence","sources","conclusion"];
+  function readStory() {
+    const story = {};
+    storyKeys.forEach(key => { story[key] = $("story-" + key).value.trim(); });
+    story.strength = $("story-strength").value;
+    story.riskLabel = $("story-risk-label").value.trim();
+    return story;
+  }
+  function storyText(value) {
+    return String(value || "").split(/\\n\\s*\\n/).map(part => part.trim()).filter(Boolean)
+      .map(part => "<p>" + esc(part).replace(/\\n/g, "<br>") + "</p>").join("");
+  }
+  function buildStoryPage(article) {
+    const story = article.story || {};
+    const title = esc(article.title || "Untitled investigation");
+    const description = esc(article.description || "");
+    const date = esc(article.date || article.dateISO || "");
+    const slug = esc(article.slug || "investigation");
+    const image = String(article.image || "").trim();
+    const imageHtml = image ? '<figure class="article-image"><img src="../' + esc(image.replace(/^\\/+/, "")) + '" alt="Investigation image"><figcaption class="caption">Image supplied for this investigation.</figcaption></figure>' : "";
+    const sections = [
+      ["Background", story.background], ["What happened", story.events],
+      ["How the suspected scam works", story.mechanism], ["Warning signs", story.warnings],
+      ["Evidence reviewed", story.evidence], ["Sources and references", story.sources],
+      ["Conclusion", story.conclusion]
+    ].filter(item => item[1]);
+    const body = sections.map(item => "<h2>" + item[0] + "</h2>" + storyText(item[1])).join("\\n");
+    const score = Math.max(0, Math.min(100, Number(article.risk) || 0));
+    const label = esc(story.riskLabel || "Manual editorial risk assessment");
+    const strength = esc(story.strength || "Unassessed");
+    return '<!doctype html>\\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<title>' + title + ' | Scam Alert</title><meta name="description" content="' + description + '">' +
+      '<link rel="stylesheet" href="../style.css"></head><body class="article-page" data-article-slug="' + slug + '">' +
+      '<header class="site-header" style="position:relative"><div class="container nav-wrap"><a class="brand" href="../index.html"><span class="brand-shield">⌬</span><span>SCAM <em>ALERT</em></span></a><nav class="nav"><a href="../index.html">Home</a><a class="active" href="../blog.html">Investigations</a><a href="../contact.html">Contact</a></nav></div></header>' +
+      '<main><article class="article-shell"><div class="article-date">' + date + '</div><h1>' + title + '</h1><p class="article-deck">' + description + '</p>' +
+      '<div class="case-note"><strong style="color:#ff6a20">EDITORIAL NOTE</strong><br>Assessment based on the evidence and sources described below. Allegations are not established facts unless independently verified. This article should be reviewed for accuracy and fairness before publication.</div>' +
+      imageHtml + '<div class="article-body">' + (body || "<p>Investigation content has not yet been added.</p>") + '</div>' +
+      '<section class="score-box"><div class="article-kicker">WEBSITE RISK SCORE <i></i></div><div class="score-summary"><div class="score-label">' + label + '<br>Evidence strength: ' + strength + '</div><div class="score-percent"><strong class="score-value">' + score + '</strong><small>%</small></div></div><div class="score-track" role="progressbar" aria-label="Website risk score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + score + '" data-score="' + score + '"><span class="score-fill"></span></div><p class="score-note">This is a manual editorial assessment, not an automated scan or a legal finding.</p></section>' +
+      '<section class="article-social" id="article-social"><h2>Reader discussion</h2><p class="social-note">Likes and comments are editorially managed by Scam Alert. Visitor submissions are not enabled on this static version.</p></section></article></main>' +
+      '<footer class="site-footer"><div class="container footer-bottom"><a href="../blog.html">← Back to investigations</a><span>Scam Alert</span><a href="../privacy.html">Privacy</a></div></footer><script src="../articles.js"></script><script src="../script.js"></script></body></html>';
+  }
+  $("save-story").addEventListener("click", () => {
+    current().story = readStory();
+    persist("Investigation story saved in this browser. Export the article page HTML when ready.");
+  });
+  $("preview-story").addEventListener("click", () => {
+    current().story = readStory();
+    const story = current().story;
+    const populated = storyKeys.filter(key => story[key]).length;
+    $("story-preview").textContent = "Preview check: " + populated + " of 7 story sections filled. Headline: " + (current().title || "Untitled investigation") + ". Evidence strength: " + story.strength + ". Use Export article page HTML to create the complete page file.";
+    persist("Story preview details saved locally.");
+  });
+  $("export-story").addEventListener("click", () => {
+    const article = current();
+    article.story = readStory();
+    const slug = String(article.slug || "").trim().toLowerCase();
+    if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) { setStatus("Save a valid URL slug in Investigation details before exporting the story page."); return; }
+    if (!article.title || !article.description) { setStatus("Add a headline and short summary before exporting the story page."); return; }
+    if (!storyKeys.some(key => article.story[key])) { setStatus("Add at least one story section before exporting the page."); return; }
+    const html = buildStoryPage(article);
+    const blob = new Blob([html], {type:"text/html;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url; anchor.download = slug + ".html"; anchor.click();
+    URL.revokeObjectURL(url);
+    persist("Article page HTML exported. Place it at " + (article.href || "blog/" + slug + ".html") + " in the repository, then review it before publishing.");
   });
   refreshSelect(0);
   load();
