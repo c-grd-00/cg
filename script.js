@@ -46,7 +46,15 @@ document.addEventListener("DOMContentLoaded", () => {
         const value=track.closest(".score-box")?.querySelector(".score-value");
         if(value)value.textContent=article.risk;
       });
-      const social = document.querySelector("#article-social");
+      let social = document.querySelector("#article-social");
+      if (!social) {
+        social = document.createElement("section");
+        social.id = "article-social";
+        social.className = "article-social";
+        const scoreBox = document.querySelector(".score-box");
+        if (scoreBox) scoreBox.before(social);
+        else document.querySelector(".article-shell")?.append(social);
+      }
       if (social) {
         const comments=(Array.isArray(article.comments)?article.comments:[]).filter(c=>c&&c.published);
         social.innerHTML = `<h2>Reader discussion</h2><p class="social-note">Likes and comments on this version are editorially managed. Visitor submissions are not enabled.</p><p class="social-count">♥ ${Number(article.likes)||0} likes · ${comments.length} comments</p>${comments.length ? comments.map(c=>`<article class="editorial-comment"><strong>${escapeHtml(c.author||"Scam Alert Editorial Team")}</strong><p>${escapeHtml(c.text||"")}</p></article>`).join("") : "<p class='social-note'>No published comments yet.</p>"}`;
