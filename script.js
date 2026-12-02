@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <a class="report-card" href="${article.href}">
         <div class="report-image">
           <img src="${article.image}" alt="Preview screenshot for ${escapeHtml(article.title)}" loading="lazy">
-          <span class="report-image-tag">AVOID SCAMS</span>
+          <span class="report-image-tag">SCAM ALERT</span>
         </div>
         <div class="report-body">
           <h3>${escapeHtml(article.title)}</h3>
