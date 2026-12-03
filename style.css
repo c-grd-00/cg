@@ -267,3 +267,41 @@ a{color:inherit;text-decoration:none}.container{width:min(calc(100% - 48px),var(
 @media(prefers-reduced-motion:reduce){
   .hero-art-globe{transition:none;will-change:auto}
 }
+
+
+/* Interactive homepage globe and floating evidence panels */
+.hero-art-globe{
+  cursor:zoom-in;
+}
+.hero-art-card{
+  cursor:pointer;
+  scale:1;
+  translate:0 0;
+  transform-origin:center;
+  transition:scale .38s cubic-bezier(.2,.75,.25,1),translate .38s cubic-bezier(.2,.75,.25,1),box-shadow .38s ease,border-color .38s ease,filter .38s ease;
+}
+.hero-art-card:hover,
+.hero-art-card:focus-visible{
+  scale:1.07;
+  translate:0 -7px;
+  border-color:rgba(255,145,95,.82);
+  box-shadow:0 22px 60px rgba(0,0,0,.52),0 0 34px rgba(255,91,26,.2);
+  filter:brightness(1.14);
+  outline:none;
+}
+.hero-art-label{
+  transition:scale .35s ease,translate .35s ease,border-color .35s ease,box-shadow .35s ease;
+  transform-origin:left center;
+}
+.hero-art-label:hover{
+  scale:1.06;
+  translate:0 -3px;
+  border-color:rgba(255,145,95,.7);
+  box-shadow:0 8px 28px rgba(255,91,26,.13);
+}
+@media(hover:none){
+  .hero-art-card:hover,.hero-art-label:hover{scale:1;translate:0 0;filter:none;box-shadow:inherit}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-art-card,.hero-art-label{transition:none}
+}
