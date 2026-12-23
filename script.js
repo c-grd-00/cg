@@ -40,23 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (articleSlug) {
     const article = articles.find(item => item.slug === articleSlug);
     if (article) {
-      // Reader notes are saved only in this browser. Nothing is transmitted.
-  const articleShell=document.querySelector(".article-shell");
-  if(articleShell){
-    let readerBox=document.querySelector("#reader-local-comments");
-    if(!readerBox){
-      readerBox=document.createElement("section"); readerBox.id="reader-local-comments"; readerBox.className="article-social";
-      readerBox.innerHTML = '<h2>Leave a comment</h2><p class="social-note">Write a note about this article. It is saved only in this browser on this device. It is not sent to Scam Alert and other readers cannot see it.</p><form id="reader-local-comment-form"><label style="display:grid;gap:7px;margin:12px 0">Your name (optional)<input id="reader-local-name" maxlength="60" autocomplete="name" style="width:100%;padding:12px;background:#080303;border:1px solid rgba(255,91,26,.3);color:#f4f1ed"></label><label style="display:grid;gap:7px;margin:12px 0">Your comment<textarea id="reader-local-text" maxlength="2000" required style="width:100%;min-height:120px;padding:12px;background:#080303;border:1px solid rgba(255,91,26,.3);color:#f4f1ed"></textarea></label><button type="submit" style="border:1px solid #ff5b1a;background:#ff5b1a;color:#180302;padding:12px 17px;font-weight:800;cursor:pointer">Save comment on this device</button><p id="reader-local-message" class="social-note" role="status" aria-live="polite"></p></form><div id="reader-local-list"></div>';
-      articleShell.append(readerBox);
-    }
-    const commentKey="scam-alert-reader-comments:"+location.pathname;
-    const readLocal=()=>{try{const data=JSON.parse(localStorage.getItem(commentKey)||"[]");return Array.isArray(data)?data:[]}catch(e){return[]}};
-    const renderLocal=()=>{const list=document.querySelector("#reader-local-list");if(!list)return;const items=readLocal();list.innerHTML=items.length?items.map((item,index)=>'<article class="editorial-comment"><strong>'+escapeHtml(item.name||"Reader")+'</strong><p>'+escapeHtml(item.text)+'</p><button type="button" data-local-remove="'+index+'" class="admin-button secondary" style="margin-top:6px;padding:7px 10px">Delete my note</button></article>').join(""):'<p class="social-note">You have not saved a comment on this device yet.</p>';};
-    document.querySelector("#reader-local-comment-form")?.addEventListener("submit",event=>{event.preventDefault();const text=document.querySelector("#reader-local-text").value.trim();if(!text)return;const items=readLocal();items.push({name:document.querySelector("#reader-local-name").value.trim(),text,createdAt:new Date().toISOString()});try{localStorage.setItem(commentKey,JSON.stringify(items));document.querySelector("#reader-local-text").value="";document.querySelector("#reader-local-message").textContent="Saved on this device only. It has not been sent or published.";renderLocal();}catch(error){document.querySelector("#reader-local-message").textContent="Could not save in this browser. Nothing was sent online.";}});
-    document.querySelector("#reader-local-list")?.addEventListener("click",event=>{const button=event.target.closest("[data-local-remove]");if(!button)return;const items=readLocal();items.splice(Number(button.dataset.localRemove),1);try{localStorage.setItem(commentKey,JSON.stringify(items));renderLocal();}catch(error){}});
-    renderLocal();
-  }
-  document.querySelectorAll(".score-track").forEach(track => {
+      document.querySelectorAll(".score-track").forEach(track => {
         track.dataset.score = article.risk;
         track.setAttribute("aria-valuenow",article.risk);
         const value=track.closest(".score-box")?.querySelector(".score-value");
@@ -73,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       if (social) {
         const comments=(Array.isArray(article.comments)?article.comments:[]).filter(c=>c&&c.published);
-        social.innerHTML = "<h2>Reader discussion</h2><p class=\"social-note\">Published comments are selected by the Scam Alert editorial team.</p><p class=\"social-count\">♥ " + (Number(article.likes)||0) + " likes · " + comments.length + " published comments</p>" + (comments.length ? comments.map(c => "<article class=\"editorial-comment\"><strong>" + escapeHtml(c.author||"Scam Alert Editorial Team") + "</strong><p>" + escapeHtml(c.text||"") + "</p></article>").join("") : "<p class=\"social-note\">No editorial comments have been published yet.</p>");
+        social.innerHTML = `<h2>Reader discussion</h2><p class="social-note">Likes and comments on this version are editorially managed. Visitor submissions are not enabled.</p><p class="social-count">♥ ${Number(article.likes)||0} likes · ${comments.length} comments</p>${comments.length ? comments.map(c=>`<article class="editorial-comment"><strong>${escapeHtml(c.author||"Scam Alert Editorial Team")}</strong><p>${escapeHtml(c.text||"")}</p></article>`).join("") : "<p class='social-note'>No published comments yet.</p>"}`;
       }
     }
   }
