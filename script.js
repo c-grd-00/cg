@@ -148,7 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       if (social) {
         const comments=(Array.isArray(article.comments)?article.comments:[]).filter(c=>c&&c.published);
-        social.innerHTML = "<h2>Reader discussion</h2><p class=\"social-note\">Published comments are selected by the Scam Alert editorial team.</p><p class=\"social-count\">♥ " + (Number(article.likes)||0) + " likes · " + comments.length + " published comments</p>" + (comments.length ? comments.map(c => "<article class=\"editorial-comment\"><strong>" + escapeHtml(c.author||"Scam Alert Editorial Team") + "</strong><p>" + escapeHtml(c.text||"") + "</p></article>").join("") : "<p class=\"social-note\">No editorial comments have been published yet.</p>");
+        social.innerHTML = "<h2>Reader discussion</h2><p class=\"social-count\">♥ " + (Number(article.likes)||0) + " likes · " + comments.length + " published comments</p>" + (comments.length ? comments.map(c => "<article class=\"editorial-comment\"><strong>" + escapeHtml(c.author||"Scam Alert Editorial Team") + "</strong><p>" + escapeHtml(c.text||"") + "</p></article>").join("") : "<p class=\"social-note\">No editorial comments have been published yet.</p>");
       }
     }
   }
