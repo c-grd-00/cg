@@ -473,3 +473,99 @@ html[data-theme="light"] .globe-pin{
     font-size:13px;
   }
 }
+
+
+/* ===== Follow-up corrections: both themes, homepage section palette, footer, contact ===== */
+/* Keep the highlighted homepage text enlargement consistent in Dark and Light themes. */
+.site-header .brand{font-size:1.69em;gap:18.2px}
+.site-header .brand-shield{width:50.7px;height:57.2px;font-size:45.63px}
+.site-header .nav a{font-size:18.2px}
+.site-header .header-note{font-size:15.6px}
+.hero-art-label{font-size:11.7px}
+.hero-art-label b,.hero-art-card small{font-size:10.4px}
+.art-card-left strong{font-size:22.1px}
+.art-card-left span,.art-check{font-size:11.7px}
+.hero-proofline{font-size:11.7px}
+.hero-proofline>span{font-size:18.2px}
+.hero-bottomline strong,.hero-bottomline span{font-size:14.3px}
+.hero-bottomline small{font-size:11.7px}
+.hero-bottomline>a{font-size:13px}
+
+/* Make the alert marker outline 150% thicker in both themes (1px -> 2.5px). */
+.globe-pin{border-width:2.5px}
+html[data-theme="light"] .globe-pin{border-color:#d85a26}
+
+/* Footer: logo +50%; all footer copy +30%. */
+.site-footer .footer-grid .brand{font-size:21px;gap:14px}
+.site-footer .brand-shield{width:58.5px;height:66px;font-size:52.65px}
+.footer-grid strong{font-size:14.3px}
+.footer-grid a,.footer-grid p{font-size:13px}
+.footer-bottom{font-size:11.7px}
+.site-footer .subscribe input{font-size:13px}
+.site-footer .subscribe button{font-size:23.4px}
+
+/* The three requested homepage sections use a light palette in either theme. */
+.investigate,.process,.report-cta{
+  background:#f3efea;
+  color:#281f1a;
+}
+.investigate .section-intro h2,.process .section-intro h2,.report-cta h2{color:#281f1a}
+.investigate .section-intro p,.process .section-intro p{color:#62554d}
+.investigate .type-card{background:rgba(255,255,255,.55);border-color:rgba(176,91,51,.25)}
+.investigate .type-card h3{color:#30241e}
+.investigate .type-card p{color:#65574e}
+.investigate .scam-types{border-color:rgba(176,91,51,.25)}
+.process .step{border-color:rgba(176,91,51,.25)}
+.process .step strong{color:#30241e}
+.process .step p{color:#65574e}
+.process .step span{color:#b94c1e}
+.report-cta{
+  border-color:rgba(176,91,51,.3);
+  background:radial-gradient(circle at 50% 130%,rgba(255,135,70,.16),transparent 48%),linear-gradient(90deg,#f8f4ef,#eee6de 55%,#f8f4ef);
+}
+.report-cta .cta-inner h2{color:#281f1a}
+.report-cta .cta-inner p{color:#65574e}
+.report-cta .cta-proof{background:rgba(255,255,255,.68);border-color:rgba(176,91,51,.45);color:#b94c1e}
+.report-cta .cta-proof span{color:#65574e}
+.report-cta .cta-symbol{background:#fff;border-color:var(--orange);color:var(--orange)}
+.report-cta:before{opacity:.25}
+
+/* Contact page remains dark even when the site-wide Light Mode is selected. */
+html[data-theme="light"] body:has(.report-form-section){background:#080303;color:#f4f1ed}
+html[data-theme="light"] .contact-header{background:#080303;border-color:rgba(255,85,25,.28)}
+html[data-theme="light"] .contact-header .brand{color:#f4f1ed}
+html[data-theme="light"] .contact-header .nav a{color:#b7adab}
+html[data-theme="light"] .report-form-section{
+  background:radial-gradient(circle at 78% 30%,rgba(255,74,17,.10),transparent 25%),linear-gradient(180deg,#090303,#0c0404);
+  color:#f4f1ed;
+}
+html[data-theme="light"] .report-form-intro h1{color:#f4f1ed}
+html[data-theme="light"] .report-form-intro>p{color:#9d9290}
+html[data-theme="light"] .report-checks{border-color:rgba(255,91,26,.22)}
+html[data-theme="light"] .report-checks>div{border-color:rgba(255,91,26,.15)}
+html[data-theme="light"] .report-checks strong{color:#f4f1ed}
+html[data-theme="light"] .report-checks small{color:#756c69}
+html[data-theme="light"] .report-form-card{background:rgba(13,4,4,.82);border-color:rgba(255,91,26,.42);color:#f4f1ed}
+html[data-theme="light"] #scam-report-form label{color:#d7cfcc}
+html[data-theme="light"] #scam-report-form input,
+html[data-theme="light"] #scam-report-form select,
+html[data-theme="light"] #scam-report-form textarea{background:#090303;color:#f4f1ed;border-color:rgba(255,91,26,.25)}
+html[data-theme="light"] #scam-report-form input::placeholder,
+html[data-theme="light"] #scam-report-form textarea::placeholder{color:#5f5755}
+html[data-theme="light"] .form-note{background:rgba(255,91,26,.035);color:#b5a8a3}
+html[data-theme="light"] .form-message{color:#a79b98}
+
+/* Responsive reductions preserve the intended proportions on narrow screens. */
+@media(max-width:760px){
+  .site-header .brand{font-size:1.56em;gap:15.6px}
+  .site-header .brand-shield{width:46.8px;height:52px;font-size:41.6px}
+  .site-header .nav a{font-size:14.3px}
+  .site-header .header-note{font-size:13px}
+}
+@media(max-width:680px){
+  .site-footer .footer-grid .brand{font-size:18px}
+  .site-footer .brand-shield{width:48px;height:54px;font-size:43px}
+  .footer-grid strong{font-size:12px}
+  .footer-grid a,.footer-grid p{font-size:11px}
+  .footer-bottom{font-size:10px}
+}
