@@ -329,3 +329,32 @@ html[data-theme="light"] .admin-button.secondary{background:#eee9e4;color:#30241
 .theme-toggle:focus-visible{outline:2px solid var(--orange-2);outline-offset:3px}
 html[data-theme="light"] .theme-toggle{color:#2b211b;background:#fff;border-color:rgba(255,91,26,.45)}
 @media(max-width:760px){.theme-toggle{padding:7px 10px;font-size:11px;min-height:34px}.theme-toggle .theme-label{display:none}}
+
+
+/* Homepage visual refinement — shared by both themes */
+.brand{font-size:1.3em;gap:14px}
+.brand-shield{width:39px;height:44px;font-size:35.1px}
+.section-heading h2,.section-intro h2,.investigate h2,.process h2,.report-cta h2{font-weight:760}
+.hero-redesign{background:radial-gradient(ellipse at 76% 42%,rgba(255,83,27,.16),transparent 38%),linear-gradient(115deg,#090505 0%,#110806 54%,#090505 100%);border-bottom:1px solid rgba(255,91,26,.32)}
+.hero-redesign:before{opacity:.13;background-size:64px 64px;background-image:linear-gradient(rgba(255,125,75,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,125,75,.14) 1px,transparent 1px)}
+.hero-redesign-grid{background:radial-gradient(ellipse at 72% 46%,transparent 0 23%,rgba(0,0,0,.08) 66%,#090505 100%)}
+.hero-redesign-lead{color:#c2b8b3}
+.hero-proofline{color:#a99a94}
+.reports{background:#0b0706}
+.report-card{background:#120b09;border-color:rgba(255,111,55,.58)}
+.type-card{border-color:rgba(255,111,55,.25)}
+.type-card p,.section-intro p{color:#a99b95}
+.section-heading h2{font-weight:760}
+html[data-theme="light"] .hero-redesign{background:radial-gradient(ellipse at 76% 42%,rgba(255,105,50,.13),transparent 38%),linear-gradient(115deg,#fffdfa 0%,#f4eee8 54%,#fffdfa 100%);border-bottom:1px solid rgba(205,86,35,.28)}
+html[data-theme="light"] .hero-redesign:before{opacity:.45;background-image:linear-gradient(rgba(178,91,54,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(178,91,54,.075) 1px,transparent 1px)}
+html[data-theme="light"] .hero-redesign-grid{background:radial-gradient(ellipse at 72% 46%,transparent 0 23%,rgba(255,255,255,.12) 66%,#fffdfa 100%)}
+html[data-theme="light"] .hero-redesign-lead{color:#51443d}
+html[data-theme="light"] .hero-secondary-link{color:#45372f}
+html[data-theme="light"] .hero-proofline{color:#76675e}
+html[data-theme="light"] .hero-art-globe{background:radial-gradient(circle at 36% 30%,rgba(255,150,95,.48),rgba(139,57,25,.18) 42%,rgba(48,30,22,.96) 78%);box-shadow:0 0 85px rgba(255,75,24,.14),inset 0 0 65px rgba(255,91,26,.2)}
+html[data-theme="light"] .reports{background:#f0ece7}
+html[data-theme="light"] .report-card{background:#fff;border-color:rgba(198,88,42,.48);box-shadow:0 12px 32px rgba(63,40,27,.08)}
+html[data-theme="light"] .type-card{border-color:rgba(183,91,48,.25)}
+html[data-theme="light"] .type-card p,html[data-theme="light"] .section-intro p{color:#65574e}
+html[data-theme="light"] .section-heading h2,html[data-theme="light"] .investigate h2,html[data-theme="light"] .process h2,html[data-theme="light"] .report-cta h2{color:#261d18}
+@media(max-width:760px){.brand{font-size:1.2em}.brand-shield{width:36px;height:40px;font-size:32px}}
