@@ -1,3 +1,9 @@
+/* Persistent site theme preference */
+(() => {
+ const key="scam-alert-theme";let initial="dark";try{initial=localStorage.getItem(key)||"dark"}catch(e){}
+ const apply=theme=>{const next=theme==="light"?"light":"dark";document.documentElement.dataset.theme=next;document.querySelectorAll(".theme-toggle").forEach(button=>{button.setAttribute("aria-pressed",String(next==="light"));button.setAttribute("aria-label",next==="light"?"Switch to dark mode":"Switch to light mode");const label=button.querySelector(".theme-label");if(label)label.textContent=next==="light"?"Light":"Dark";const icon=button.querySelector(".theme-icon");if(icon)icon.textContent=next==="light"?"☀":"☾";});};
+ apply(initial);document.addEventListener("DOMContentLoaded",()=>{const nav=document.querySelector(".nav-wrap");if(!nav||nav.querySelector(".theme-toggle"))return;const button=document.createElement("button");button.type="button";button.className="theme-toggle";button.innerHTML='<span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span>';button.addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="light"?"dark":"light";apply(next);try{localStorage.setItem(key,next)}catch(e){}});nav.appendChild(button);apply(document.documentElement.dataset.theme);});
+})();
 document.addEventListener("DOMContentLoaded", () => {
   const loader = document.querySelector(".page-loader");
   window.setTimeout(() => {
