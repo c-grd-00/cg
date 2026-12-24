@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (article) {
       // Reader notes are saved only in this browser. Nothing is transmitted.
   const articleShell=document.querySelector(".article-shell");
-  if(articleShell){
+  if(articleShell && !location.pathname.includes("/hidden/")){
     let readerBox=document.querySelector("#reader-local-comments");
     if(!readerBox){
       readerBox=document.createElement("section"); readerBox.id="reader-local-comments"; readerBox.className="article-social";
@@ -107,31 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  if (location.pathname.includes("/hidden/") && document.querySelector(".article-shell")) {
-    const shell=document.querySelector(".article-shell");
-    const score=shell.querySelector(".score-box");
-    let discussion=shell.querySelector("#article-social");
-    if(!discussion){
-      discussion=document.createElement("section");
-      discussion.id="article-social";
-      discussion.className="article-social";
-      discussion.innerHTML="<h2>Reader discussion</h2><p class='social-count'>Share your rating and thoughts on this special report.</p>";
-      if(score)score.before(discussion);else shell.append(discussion);
-    }
-    const box=document.createElement("section");
-    box.id="reader-local-comments";
-    box.className="article-social";
-    box.innerHTML='<h2>Leave a comment</h2><form id="reader-local-comment-form"><label class="reader-field">Your name (optional)<input id="reader-local-name" maxlength="60"></label><label class="reader-field">Your rating<select id="reader-local-rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></label><label class="reader-field">Your review or comment<textarea id="reader-local-text" maxlength="2000" required></textarea></label><button class="reader-save" type="submit">SAVE REVIEW</button><p id="reader-local-message" class="social-note" role="status"></p></form><div id="reader-local-list"></div>';
-    shell.append(box);
-    const key="scam-alert-reader-comments:"+location.pathname;
-    const read=()=>{try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}};
-    const render=()=>{const list=box.querySelector("#reader-local-list");const items=read();list.innerHTML=items.length?items.map((v,i)=>'<article class="editorial-comment"><strong>'+escapeHtml(v.name||"Reader")+'</strong><div class="reader-stars">'+("★".repeat(v.rating||5))+("☆".repeat(5-(v.rating||5)))+'</div><p>'+escapeHtml(v.text)+'</p><button type="button" data-remove-review="'+i+'" class="reader-delete">Delete my review</button></article>').join(""):'<p class="social-note">No reader reviews have been saved on this device yet.</p>';};
-    box.querySelector("form").addEventListener("submit",event=>{event.preventDefault();const value=box.querySelector("#reader-local-text").value.trim();if(!value)return;const items=read();items.push({name:box.querySelector("#reader-local-name").value.trim(),rating:Number(box.querySelector("#reader-local-rating").value),text:value});try{localStorage.setItem(key,JSON.stringify(items));box.querySelector("#reader-local-text").value="";box.querySelector("#reader-local-message").textContent="Saved on this device only. It has not been sent or published.";render();}catch(e){box.querySelector("#reader-local-message").textContent="Could not save in this browser. Nothing was sent online.";}}); 
-    box.querySelector("#reader-local-list").addEventListener("click",event=>{const btn=event.target.closest("[data-remove-review]");if(!btn)return;const items=read();items.splice(Number(btn.dataset.removeReview),1);try{localStorage.setItem(key,JSON.stringify(items));render();}catch(e){}});
-    render();
-  }
-
-  document.querySelectorAll(".score-track").forEach(track => {
+    document.querySelectorAll(".score-track").forEach(track => {
         track.dataset.score = article.risk;
         track.setAttribute("aria-valuenow",article.risk);
         const value=track.closest(".score-box")?.querySelector(".score-value");
