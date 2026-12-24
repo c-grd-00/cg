@@ -358,3 +358,44 @@ html[data-theme="light"] .type-card{border-color:rgba(183,91,48,.25)}
 html[data-theme="light"] .type-card p,html[data-theme="light"] .section-intro p{color:#65574e}
 html[data-theme="light"] .section-heading h2,html[data-theme="light"] .investigate h2,html[data-theme="light"] .process h2,html[data-theme="light"] .report-cta h2{color:#261d18}
 @media(max-width:760px){.brand{font-size:1.2em}.brand-shield{width:36px;height:40px;font-size:32px}}
+
+
+/* Light theme: improve homepage strip contrast and soften floating panels */
+html[data-theme="light"] .hero-bottomline span{
+  color:#2b211b;
+}
+html[data-theme="light"] .hero-bottomline small{
+  color:#65574e;
+}
+html[data-theme="light"] .hero-bottomline strong{
+  color:#c64b1b;
+}
+html[data-theme="light"] .hero-art-card{
+  background:linear-gradient(145deg,rgba(255,250,245,.97),rgba(246,235,225,.96));
+  border-color:rgba(190,82,39,.48);
+  box-shadow:0 16px 42px rgba(79,48,31,.14),0 0 24px rgba(255,111,55,.07);
+  color:#30231d;
+}
+html[data-theme="light"] .hero-art-card small{
+  color:#b8471b;
+}
+html[data-theme="light"] .art-card-left strong{
+  color:#30231d;
+}
+html[data-theme="light"] .art-card-left span,
+html[data-theme="light"] .art-check{
+  color:#66564c;
+}
+html[data-theme="light"] .art-check i{
+  background:rgba(255,255,255,.72);
+  border-color:rgba(190,82,39,.52);
+  color:#bd4a1c;
+}
+html[data-theme="light"] .hero-art-label{
+  color:#55463d;
+  background:rgba(255,250,245,.94);
+  border-color:rgba(190,82,39,.42);
+}
+html[data-theme="light"] .hero-art-foot{
+  color:#65574e;
+}
