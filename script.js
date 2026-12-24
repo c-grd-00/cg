@@ -62,6 +62,75 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelector("#reader-local-list")?.addEventListener("click",event=>{const button=event.target.closest("[data-local-remove]");if(!button)return;const items=readLocal();items.splice(Number(button.dataset.localRemove),1);try{localStorage.setItem(commentKey,JSON.stringify(items));renderLocal();}catch(error){}});
     renderLocal();
   }
+
+  // Hidden articles share the same local-only reader discussion and review tools.
+  if (location.pathname.includes("/hidden/") && document.querySelector(".article-shell")) {
+    const shell=document.querySelector(".article-shell");
+    const scoreBox=shell.querySelector(".score-box");
+    let discussion=shell.querySelector("#article-social");
+    if(!discussion){
+      discussion=document.createElement("section");
+      discussion.id="article-social";
+      discussion.className="article-social";
+      discussion.innerHTML="<h2>Reader discussion</h2><p class='social-count'>Share a rating and your thoughts on this special report.</p>";
+      if(scoreBox)scoreBox.before(discussion);else shell.append(discussion);
+    }
+    let readerBox=shell.querySelector("#reader-local-comments");
+    if(!readerBox){
+      readerBox=document.createElement("section");
+      readerBox.id="reader-local-comments";
+      readerBox.className="article-social";
+      readerBox.innerHTML='<h2>Leave a comment</h2><form id="reader-local-comment-form"><label class="reader-field">Your name (optional)<input id="reader-local-name" maxlength="60" autocomplete="name"></label><label class="reader-field">Your rating<select id="reader-local-rating"><option value="5">★★★★★ — Excellent</option><option value="4">★★★★☆ — Very good</option><option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Fair</option><option value="1">★☆☆☆☆ — Poor</option></select></label><label class="reader-field">Your review or comment<textarea id="reader-local-text" maxlength="2000" required></textarea></label><button type="submit" class="reader-save">SAVE REVIEW</button><p id="reader-local-message" class="social-note" role="status" aria-live="polite"></p></form><div id="reader-local-list"></div>';
+      shell.append(readerBox);
+    }
+    const commentKey="scam-alert-reader-comments:"+location.pathname;
+    const readLocal=()=>{try{const data=JSON.parse(localStorage.getItem(commentKey)||"[]");return Array.isArray(data)?data:[]}catch(e){return[]}};
+    const renderLocal=()=>{
+      const list=readerBox.querySelector("#reader-local-list");if(!list)return;
+      const items=readLocal();
+      list.innerHTML=items.length?items.map((item,index)=>'<article class="editorial-comment"><strong>'+escapeHtml(item.name||"Reader")+'</strong><div class="reader-stars" aria-label="'+Number(item.rating||5)+' out of 5 stars">'+("★".repeat(Math.max(1,Math.min(5,Number(item.rating)||5))))+("☆".repeat(5-Math.max(1,Math.min(5,Number(item.rating)||5))))+'</div><p>'+escapeHtml(item.text)+'</p><button type="button" data-local-remove="'+index+'" class="reader-delete">Delete my review</button></article>').join(""):'<p class="social-note">No reader reviews have been saved on this device yet.</p>';
+    };
+    readerBox.querySelector("#reader-local-comment-form")?.addEventListener("submit",event=>{
+      event.preventDefault();
+      const text=readerBox.querySelector("#reader-local-text").value.trim();if(!text)return;
+      const items=readLocal();
+      items.push({name:readerBox.querySelector("#reader-local-name").value.trim(),rating:Number(readerBox.querySelector("#reader-local-rating").value)||5,text,createdAt:new Date().toISOString()});
+      try{localStorage.setItem(commentKey,JSON.stringify(items));readerBox.querySelector("#reader-local-text").value="";readerBox.querySelector("#reader-local-message").textContent="Saved on this device only. It has not been sent or published.";renderLocal();}
+      catch(error){readerBox.querySelector("#reader-local-message").textContent="Could not save in this browser. Nothing was sent online.";}
+    });
+    readerBox.querySelector("#reader-local-list")?.addEventListener("click",event=>{
+      const button=event.target.closest("[data-local-remove]");if(!button)return;
+      const items=readLocal();items.splice(Number(button.dataset.localRemove),1);
+      try{localStorage.setItem(commentKey,JSON.stringify(items));renderLocal();}catch(error){}
+    });
+    renderLocal();
+  }
+
+
+  if (location.pathname.includes("/hidden/") && document.querySelector(".article-shell")) {
+    const shell=document.querySelector(".article-shell");
+    const score=shell.querySelector(".score-box");
+    let discussion=shell.querySelector("#article-social");
+    if(!discussion){
+      discussion=document.createElement("section");
+      discussion.id="article-social";
+      discussion.className="article-social";
+      discussion.innerHTML="<h2>Reader discussion</h2><p class='social-count'>Share your rating and thoughts on this special report.</p>";
+      if(score)score.before(discussion);else shell.append(discussion);
+    }
+    const box=document.createElement("section");
+    box.id="reader-local-comments";
+    box.className="article-social";
+    box.innerHTML='<h2>Leave a comment</h2><form id="reader-local-comment-form"><label class="reader-field">Your name (optional)<input id="reader-local-name" maxlength="60"></label><label class="reader-field">Your rating<select id="reader-local-rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></label><label class="reader-field">Your review or comment<textarea id="reader-local-text" maxlength="2000" required></textarea></label><button class="reader-save" type="submit">SAVE REVIEW</button><p id="reader-local-message" class="social-note" role="status"></p></form><div id="reader-local-list"></div>';
+    shell.append(box);
+    const key="scam-alert-reader-comments:"+location.pathname;
+    const read=()=>{try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}};
+    const render=()=>{const list=box.querySelector("#reader-local-list");const items=read();list.innerHTML=items.length?items.map((v,i)=>'<article class="editorial-comment"><strong>'+escapeHtml(v.name||"Reader")+'</strong><div class="reader-stars">'+("★".repeat(v.rating||5))+("☆".repeat(5-(v.rating||5)))+'</div><p>'+escapeHtml(v.text)+'</p><button type="button" data-remove-review="'+i+'" class="reader-delete">Delete my review</button></article>').join(""):'<p class="social-note">No reader reviews have been saved on this device yet.</p>';};
+    box.querySelector("form").addEventListener("submit",event=>{event.preventDefault();const value=box.querySelector("#reader-local-text").value.trim();if(!value)return;const items=read();items.push({name:box.querySelector("#reader-local-name").value.trim(),rating:Number(box.querySelector("#reader-local-rating").value),text:value});try{localStorage.setItem(key,JSON.stringify(items));box.querySelector("#reader-local-text").value="";box.querySelector("#reader-local-message").textContent="Saved on this device only. It has not been sent or published.";render();}catch(e){box.querySelector("#reader-local-message").textContent="Could not save in this browser. Nothing was sent online.";}}); 
+    box.querySelector("#reader-local-list").addEventListener("click",event=>{const btn=event.target.closest("[data-remove-review]");if(!btn)return;const items=read();items.splice(Number(btn.dataset.removeReview),1);try{localStorage.setItem(key,JSON.stringify(items));render();}catch(e){}});
+    render();
+  }
+
   document.querySelectorAll(".score-track").forEach(track => {
         track.dataset.score = article.risk;
         track.setAttribute("aria-valuenow",article.risk);
@@ -79,7 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       if (social) {
         const comments=(Array.isArray(article.comments)?article.comments:[]).filter(c=>c&&c.published);
-        social.innerHTML = "<h2>Reader discussion</h2><p class=\"social-note\">Published comments are selected by the Scam Alert editorial team.</p><p class=\"social-count\">♥ " + (Number(article.likes)||0) + " likes · " + comments.length + " published comments</p>" + (comments.length ? comments.map(c => "<article class=\"editorial-comment\"><strong>" + escapeHtml(c.author||"Scam Alert Editorial Team") + "</strong><p>" + escapeHtml(c.text||"") + "</p></article>").join("") : "<p class=\"social-note\">No editorial comments have been published yet.</p>");
+        social.innerHTML = "<h2>Reader discussion</h2><p class=\"social-count\">♥ " + (Number(article.likes)||0) + " likes · " + comments.length + " published comments</p>" + (comments.length ? comments.map(c => "<article class=\"editorial-comment\"><strong>" + escapeHtml(c.author||"Scam Alert Editorial Team") + "</strong><p>" + escapeHtml(c.text||"") + "</p></article>").join("") : "<p class=\"social-note\">No editorial comments have been published yet.</p>");
       }
     }
   }
