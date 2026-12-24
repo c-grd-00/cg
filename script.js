@@ -115,7 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
       social.id = "article-social";
       social.className = "article-social";
       const scoreBox = document.querySelector(".score-box");
-      if (scoreBox) scoreBox.before(social);
+      if (scoreBox) scoreBox.after(social);
       else articleShell.append(social);
     }
     if (social) {
