@@ -707,3 +707,6 @@ html[data-theme="light"] body.hidden-archive .footer-bottom{color:#30241e}
 html[data-theme="dark"] body.hidden-archive{background:#080303;color:#f4f1ed}
 html[data-theme="dark"] body.hidden-archive .reports{background:#080303}
 html[data-theme="dark"] body.hidden-archive .report-card{background:#100504;color:#f4f1ed}
+
+html[data-theme="light"] main.article-page{background:#f1ede8}
+html[data-theme="light"] body.article-page{background:#f1ede8}
