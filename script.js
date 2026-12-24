@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (article) {
       // Reader notes are saved only in this browser. Nothing is transmitted.
   const articleShell=document.querySelector(".article-shell");
-  if(articleShell && !location.pathname.includes("/hidden/")){
+  if(articleShell){
     let readerBox=document.querySelector("#reader-local-comments");
     if(!readerBox){
       readerBox=document.createElement("section"); readerBox.id="reader-local-comments"; readerBox.className="article-social";
@@ -60,49 +60,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const renderLocal=()=>{const list=document.querySelector("#reader-local-list");if(!list)return;const items=readLocal();list.innerHTML=items.length?items.map((item,index)=>'<article class="editorial-comment"><strong>'+escapeHtml(item.name||"Reader")+'</strong><p>'+escapeHtml(item.text)+'</p><button type="button" data-local-remove="'+index+'" class="admin-button secondary" style="margin-top:6px;padding:7px 10px">Delete my note</button></article>').join(""):'';};
     document.querySelector("#reader-local-comment-form")?.addEventListener("submit",event=>{event.preventDefault();const text=document.querySelector("#reader-local-text").value.trim();if(!text)return;const items=readLocal();items.push({name:document.querySelector("#reader-local-name").value.trim(),text,createdAt:new Date().toISOString()});try{localStorage.setItem(commentKey,JSON.stringify(items));document.querySelector("#reader-local-text").value="";document.querySelector("#reader-local-message").textContent="Saved on this device only. It has not been sent or published.";renderLocal();}catch(error){document.querySelector("#reader-local-message").textContent="Could not save in this browser. Nothing was sent online.";}});
     document.querySelector("#reader-local-list")?.addEventListener("click",event=>{const button=event.target.closest("[data-local-remove]");if(!button)return;const items=readLocal();items.splice(Number(button.dataset.localRemove),1);try{localStorage.setItem(commentKey,JSON.stringify(items));renderLocal();}catch(error){}});
-    renderLocal();
-  }
-
-  // Hidden articles share the same local-only reader discussion and review tools.
-  if (location.pathname.includes("/hidden/") && document.querySelector(".article-shell")) {
-    const shell=document.querySelector(".article-shell");
-    const scoreBox=shell.querySelector(".score-box");
-    let discussion=shell.querySelector("#article-social");
-    if(!discussion){
-      discussion=document.createElement("section");
-      discussion.id="article-social";
-      discussion.className="article-social";
-      discussion.innerHTML="<h2>Reader discussion</h2><p class='social-count'>Share a rating and your thoughts on this special report.</p>";
-      if(scoreBox)scoreBox.before(discussion);else shell.append(discussion);
-    }
-    let readerBox=shell.querySelector("#reader-local-comments");
-    if(!readerBox){
-      readerBox=document.createElement("section");
-      readerBox.id="reader-local-comments";
-      readerBox.className="article-social";
-      readerBox.innerHTML='<h2>Leave a comment</h2><form id="reader-local-comment-form"><label class="reader-field">Your name (optional)<input id="reader-local-name" maxlength="60" autocomplete="name"></label><label class="reader-field">Your rating<select id="reader-local-rating"><option value="5">★★★★★ — Excellent</option><option value="4">★★★★☆ — Very good</option><option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Fair</option><option value="1">★☆☆☆☆ — Poor</option></select></label><label class="reader-field">Your review or comment<textarea id="reader-local-text" maxlength="2000" required></textarea></label><button type="submit" class="reader-save">SAVE REVIEW</button><p id="reader-local-message" class="social-note" role="status" aria-live="polite"></p></form><div id="reader-local-list"></div>';
-      shell.append(readerBox);
-    }
-    const commentKey="scam-alert-reader-comments:"+location.pathname;
-    const readLocal=()=>{try{const data=JSON.parse(localStorage.getItem(commentKey)||"[]");return Array.isArray(data)?data:[]}catch(e){return[]}};
-    const renderLocal=()=>{
-      const list=readerBox.querySelector("#reader-local-list");if(!list)return;
-      const items=readLocal();
-      list.innerHTML=items.length?items.map((item,index)=>'<article class="editorial-comment"><strong>'+escapeHtml(item.name||"Reader")+'</strong><div class="reader-stars" aria-label="'+Number(item.rating||5)+' out of 5 stars">'+("★".repeat(Math.max(1,Math.min(5,Number(item.rating)||5))))+("☆".repeat(5-Math.max(1,Math.min(5,Number(item.rating)||5))))+'</div><p>'+escapeHtml(item.text)+'</p><button type="button" data-local-remove="'+index+'" class="reader-delete">Delete my review</button></article>').join(""):'<p class="social-note">No reader reviews have been saved on this device yet.</p>';
-    };
-    readerBox.querySelector("#reader-local-comment-form")?.addEventListener("submit",event=>{
-      event.preventDefault();
-      const text=readerBox.querySelector("#reader-local-text").value.trim();if(!text)return;
-      const items=readLocal();
-      items.push({name:readerBox.querySelector("#reader-local-name").value.trim(),rating:Number(readerBox.querySelector("#reader-local-rating").value)||5,text,createdAt:new Date().toISOString()});
-      try{localStorage.setItem(commentKey,JSON.stringify(items));readerBox.querySelector("#reader-local-text").value="";readerBox.querySelector("#reader-local-message").textContent="Saved on this device only. It has not been sent or published.";renderLocal();}
-      catch(error){readerBox.querySelector("#reader-local-message").textContent="Could not save in this browser. Nothing was sent online.";}
-    });
-    readerBox.querySelector("#reader-local-list")?.addEventListener("click",event=>{
-      const button=event.target.closest("[data-local-remove]");if(!button)return;
-      const items=readLocal();items.splice(Number(button.dataset.localRemove),1);
-      try{localStorage.setItem(commentKey,JSON.stringify(items));renderLocal();}catch(error){}
-    });
     renderLocal();
   }
 
