@@ -569,3 +569,59 @@ html[data-theme="light"] .form-message{color:#a79b98}
   .footer-grid a,.footer-grid p{font-size:11px}
   .footer-bottom{font-size:10px}
 }
+
+
+/* Contact page: provide a genuinely distinct Light Mode palette. */
+html[data-theme="light"] body:has(.report-form-section){
+  background:#f5f1ec;
+  color:#281f1a;
+}
+html[data-theme="light"] .contact-header{
+  background:rgba(250,248,245,.97);
+  border-color:rgba(190,91,48,.24);
+  box-shadow:0 8px 30px rgba(45,29,20,.06);
+}
+html[data-theme="light"] .contact-header .brand{color:#281f1a}
+html[data-theme="light"] .contact-header .nav a{color:#493a31}
+html[data-theme="light"] .contact-header .nav a.active{color:#c64b1b}
+html[data-theme="light"] .report-form-section{
+  background:radial-gradient(circle at 78% 30%,rgba(255,125,70,.12),transparent 28%),linear-gradient(180deg,#fbf8f4,#f0eae3);
+  color:#281f1a;
+}
+html[data-theme="light"] .report-form-intro h1{color:#281f1a}
+html[data-theme="light"] .report-form-intro h1 span{color:#e6531c}
+html[data-theme="light"] .report-form-intro>p{color:#62554d}
+html[data-theme="light"] .report-checks{border-color:rgba(176,91,51,.24)}
+html[data-theme="light"] .report-checks>div{border-color:rgba(176,91,51,.2)}
+html[data-theme="light"] .report-checks span{color:#c64b1b}
+html[data-theme="light"] .report-checks strong{color:#30241e}
+html[data-theme="light"] .report-checks small{color:#6b5d54}
+html[data-theme="light"] .report-form-card{
+  background:rgba(255,255,255,.94);
+  border-color:rgba(190,91,48,.38);
+  color:#30241e;
+  box-shadow:0 24px 70px rgba(76,48,30,.09),inset 0 0 35px rgba(255,120,65,.025);
+}
+html[data-theme="light"] #scam-report-form label{color:#493a31}
+html[data-theme="light"] #scam-report-form input,
+html[data-theme="light"] #scam-report-form select,
+html[data-theme="light"] #scam-report-form textarea{
+  background:#fff;
+  color:#281f1a;
+  border-color:#d4c5ba;
+}
+html[data-theme="light"] #scam-report-form input::placeholder,
+html[data-theme="light"] #scam-report-form textarea::placeholder{color:#92847b}
+html[data-theme="light"] #scam-report-form input:focus,
+html[data-theme="light"] #scam-report-form select:focus,
+html[data-theme="light"] #scam-report-form textarea:focus{
+  border-color:#e66a35;
+  box-shadow:0 0 0 3px rgba(230,106,53,.1);
+}
+html[data-theme="light"] .optional{color:#806f64}
+html[data-theme="light"] .form-note{
+  background:rgba(230,106,53,.055);
+  color:#65564c;
+  border-left-color:rgba(198,75,27,.65);
+}
+html[data-theme="light"] .form-message{color:#62554d}
