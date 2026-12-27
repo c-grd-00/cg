@@ -791,13 +791,13 @@ html[data-theme="dark"] body.article-page .article-shell{
 /* ===== EDITORIAL ARTICLE REFINEMENT ===== */
 /* Shared by regular and hidden reports in both themes. */
 body.article-page .article-shell{
-  width:min(100% - 48px, 780px);
-  max-width:780px;
+  width:min(100% - 48px, 936px);
+  max-width:936px;
   padding:96px 54px 88px;
 }
-body.article-page .article-deck{max-width:640px;line-height:1.7}
+body.article-page .article-deck{max-width:768px;line-height:1.7}
 body.article-page .article-body{
-  max-width:660px;
+  max-width:792px;
   margin:0 auto;
   font-size:16px;
   line-height:1.82;
