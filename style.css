@@ -786,3 +786,108 @@ html[data-theme="dark"] body.article-page .article-shell{
 @media(max-width:700px){
   body.article-page .article-shell{padding:80px 18px 84px}
 }
+
+
+/* ===== EDITORIAL ARTICLE REFINEMENT ===== */
+/* Shared by regular and hidden reports in both themes. */
+body.article-page .article-shell{
+  width:min(100% - 48px, 780px);
+  max-width:780px;
+  padding:96px 54px 88px;
+}
+body.article-page .article-deck{max-width:640px;line-height:1.7}
+body.article-page .article-body{
+  max-width:660px;
+  margin:0 auto;
+  font-size:16px;
+  line-height:1.82;
+}
+body.article-page .article-body h2{
+  counter-increment:article-section;
+  position:relative;
+  margin:44px 0 14px;
+  padding:0 0 12px 18px;
+  border-bottom:1px solid rgba(255,91,26,.20);
+  font-size:24px;
+  line-height:1.22;
+  letter-spacing:-.025em;
+}
+body.article-page .article-body{counter-reset:article-section}
+body.article-page .article-body h2:before{
+  content:counter(article-section,decimal-leading-zero);
+  position:absolute;
+  left:0;
+  top:4px;
+  color:#ff762f;
+  font-size:10px;
+  line-height:1;
+  font-weight:850;
+  letter-spacing:.08em;
+}
+body.article-page .article-body h2:after{
+  content:"";
+  position:absolute;
+  left:18px;
+  bottom:-1px;
+  width:42px;
+  height:2px;
+  background:#ff6a2a;
+}
+body.article-page .article-body p{margin:0 0 20px}
+body.article-page .article-body ul{margin:0 0 22px}
+body.article-page .case-note,
+body.article-page .article-body blockquote,
+body.article-page .article-body .article-callout,
+body.article-page .article-body .warning-note,
+body.article-page .article-body .finding-note{
+  position:relative;
+  margin:26px 0;
+  padding:18px 20px 18px 22px;
+  border:1px solid rgba(255,105,45,.28);
+  border-left:3px solid #ff6a2a;
+  border-radius:5px;
+  background:linear-gradient(110deg,rgba(255,105,45,.095),rgba(255,105,45,.025));
+  color:#c8b9b2;
+  line-height:1.72;
+}
+body.article-page .article-body blockquote{font-style:normal}
+body.article-page .evidence-grid{margin:26px 0 38px;gap:12px}
+body.article-page .evidence{padding:16px;border-radius:5px}
+body.article-page .score-box{margin-top:42px}
+body.article-page .article-social{margin-top:38px;padding:24px}
+body.article-page #reader-local-comments{margin-top:26px}
+html[data-theme="light"] body.article-page .article-body h2{
+  color:#30231c;border-color:rgba(177,91,49,.22);
+}
+html[data-theme="light"] body.article-page .article-body h2:before{color:#b94e20}
+html[data-theme="light"] body.article-page .article-body h2:after{background:#c95a2b}
+html[data-theme="light"] body.article-page .case-note,
+html[data-theme="light"] body.article-page .article-body blockquote,
+html[data-theme="light"] body.article-page .article-body .article-callout,
+html[data-theme="light"] body.article-page .article-body .warning-note,
+html[data-theme="light"] body.article-page .article-body .finding-note{
+  background:linear-gradient(110deg,rgba(221,105,55,.10),rgba(221,105,55,.035));
+  border-color:rgba(177,91,49,.24);
+  border-left-color:#c95a2b;
+  color:#514238;
+}
+html[data-theme="dark"] body.article-page .article-body h2{
+  color:#f4f1ed;border-color:rgba(255,91,26,.20);
+}
+html[data-theme="dark"] body.article-page .article-body h2:before{color:#ff8a45}
+html[data-theme="dark"] body.article-page .case-note,
+html[data-theme="dark"] body.article-page .article-body blockquote,
+html[data-theme="dark"] body.article-page .article-body .article-callout,
+html[data-theme="dark"] body.article-page .article-body .warning-note,
+html[data-theme="dark"] body.article-page .article-body .finding-note{
+  background:linear-gradient(110deg,rgba(255,91,26,.12),rgba(255,91,26,.035));
+  border-color:rgba(255,91,26,.28);
+  border-left-color:#ff6a2a;
+  color:#c8b9b2;
+}
+@media(max-width:700px){
+  body.article-page .article-shell{width:100%;padding:78px 20px 72px}
+  body.article-page .article-body{font-size:15.5px;line-height:1.78}
+  body.article-page .article-body h2{font-size:21px;margin:36px 0 12px}
+  body.article-page .article-social{padding:20px}
+}
